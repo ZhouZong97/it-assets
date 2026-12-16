@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_settings_nav.html" import settings_nav %}
+{% block title %}CSV 导入 · 系统设置 · IT 资产管理{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>系统设置</h1><p class="muted">批量导入资产台账</p></div></div>
+{{ settings_nav('import') }}
+<section class="card form-card import-card">
+  <div class="import-heading"><div><h2>CSV 导入</h2><p class="muted">批量新增资产，重复资产编号或 SN 会逐行提示。</p></div><a class="button" href="/export.csv">导出台账作为模板</a></div>
+  <form method="post" action="/settings/import" enctype="multipart/form-data" id="csv-import-form">
+    <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <div class="upload-dropzone" id="csv-dropzone">
+      <input type="file" id="csv-file" name="file" accept=".csv,text/csv" required aria-label="选择 CSV 文件">
+      <svg class="upload-illustration" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="10" y="16" width="44" height="38" rx="8" fill="#e8f0ff"/><path d="M21 21V14a5 5 0 0 1 5-5h12l7 7v5" fill="none" stroke="#5a86e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 43V27m0 0-6 6m6-6 6 6" fill="none" stroke="#3569db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <strong>点击选择或拖拽 CSV 文件到此处</strong>
+      <span>支持 UTF-8 编码的 .csv 文件，最大 2 MB、5000 行</span>
+    </div>
+    <div class="upload-selected" id="csv-file-info" hidden><span class="upload-file-icon" aria-hidden="true">CSV</span><span class="upload-file-name" id="csv-file-name"></span><span class="upload-file-size" id="csv-file-size"></span><button type="button" class="upload-remove" id="csv-file-remove" aria-label="移除已选文件">移除</button></div>
+    <div class="import-actions"><button class="button primary" type="submit">开始导入</button><span class="muted">导入只会新增资产，不会覆盖已有资料。</span></div>
+  </form>
+</section>
+<section class="card import-guide"><h2>导入说明</h2><ul><li>先导出一份台账，沿用其表头填写，避免列名不一致。</li><li>有效行会新增；重复编号、重复 SN 或无效行会逐行列出。</li><li>CSV 导入允许「领用」状态暂不填写使用人；新城市会自动加入设置。</li></ul><details><summary>查看字段与兼容格式</summary><p>字段顺序：{{ fields|join('、') }}。</p><p>状态为「空闲」「领用」「维修中」「已报废」；旧模板的「地区」列及「库存中／使用中」状态也可导入。</p></details></section>
+{% if result %}<section class="card form-card import-result"><h2>导入结果</h2><p>成功新增 <strong>{{ result.count }}</strong> 条资产。</p>{% if result.errors %}<div class="alert error">{{ result.errors|length }} 条错误，以下列出前 100 条：</div><ul class="error-list">{% for item in result.errors[:100] %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% endblock %}

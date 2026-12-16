@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${ASSET_BIND:-0.0.0.0:8000}:8000"
+    environment:
+      ASSET_DB_PATH: /data/assets.db
+      ASSET_SECURE_COOKIE: ${ASSET_SECURE_COOKIE:-false}
+      ASSET_DEFAULT_CITIES: ${ASSET_DEFAULT_CITIES:-北京,上海}
+    volumes:
+      - asset_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  asset_data:

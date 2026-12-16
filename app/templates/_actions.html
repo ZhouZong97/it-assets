@@ -1,0 +1,33 @@
+{% macro button(asset, location) %}
+<button type="button" class="button action-trigger {% if asset.status == '空闲' %}primary{% endif %}"
+  data-id="{{ asset.id }}" data-status="{{ asset.status }}" data-city="{{ asset.region }}"
+  data-assignee="{{ asset.assignee }}"
+  data-issued-at="{{ asset.issued_at or '' }}" data-notes="{{ asset.notes }}" data-location="{{ location }}">
+  {% if asset.status == '空闲' %}领用{% elif asset.status == '领用' %}归还{% else %}修改{% endif %}
+</button>
+{% if asset.status == '空闲' %}
+<button type="button" class="button action-trigger" data-action="修改"
+  data-id="{{ asset.id }}" data-status="{{ asset.status }}" data-city="{{ asset.region }}"
+  data-assignee="{{ asset.assignee }}" data-issued-at="{{ asset.issued_at or '' }}"
+  data-notes="{{ asset.notes }}" data-location="{{ location }}">修改</button>
+{% endif %}
+{% endmacro %}
+
+{% macro modal(admin, cities, statuses) %}
+<dialog id="asset-action-dialog" class="action-dialog card">
+  <form method="post" id="asset-action-form">
+    <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <input type="hidden" name="action" id="action-kind">
+    <input type="hidden" name="return_to" id="action-return-to">
+    <div class="modal-head"><div><h2 id="action-title">资产操作</h2><p class="muted">确认后保存资产信息与使用历史</p></div><button type="button" class="modal-close" id="action-close" aria-label="关闭">×</button></div>
+    <div class="form-grid">
+      <label>城市 <em>*</em><select name="region" id="action-city" required>{% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}</select></label>
+      <label>领用时间<input type="date" name="issued_at" id="action-issued-at"></label>
+      <label id="action-assignee-label">领用人 <em>*</em><input name="assignee" id="action-assignee" maxlength="200"></label>
+    </div>
+    <label id="action-status-wrap">状态<select name="status" id="action-status">{% for status in statuses %}<option value="{{ status }}">{{ status }}</option>{% endfor %}</select></label>
+    <label>备注（可选）<textarea name="notes" id="action-notes" rows="3" maxlength="4000"></textarea></label>
+    <div class="form-actions"><button type="button" class="button" id="action-cancel">取消</button><button type="submit" class="button primary" id="action-submit">确认保存</button></div>
+  </form>
+</dialog>
+{% endmacro %}

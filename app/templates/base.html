@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}IT 资产管理系统{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261023-6">
+  <link rel="stylesheet" href="/static/controls.css?v=20261023-6">
+  <link rel="stylesheet" href="/static/settings.css?v=20261023-6">
+</head>
+<body>
+{% if admin %}
+<header class="topbar"><div class="top-inner"><a class="brand" href="/">◈ <span>IT 资产管理</span></a><nav><a href="/">资产台账</a><a href="/statistics">统计图表</a><a href="/settings">系统设置</a><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}"><button class="nav-button" type="submit">退出登录</button></form></nav></div></header>
+{% endif %}
+<main class="container {% if not admin %}login-container{% endif %}">{% block content %}{% endblock %}</main>
+<footer>IT 资产管理系统 · 内部使用</footer>
+<script src="/static/controls.js?v=20261023-6" defer></script>
+<script src="/static/app.js?v=20261023-6" defer></script>
+<script src="/static/upload.js?v=20261023-6" defer></script>
+</body>
+</html>

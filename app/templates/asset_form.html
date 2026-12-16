@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑资产' if asset else '新增资产' }} · IT 资产管理{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="back" href="{{ '/assets/' ~ asset.id if asset else '/' }}">← 返回</a><h1>{{ '编辑资产' if asset else '新增资产' }}</h1><p class="muted">填写设备基本资料和当前状态</p></div></div>
+{% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+<form class="card form-card" method="post" action="{{ '/assets/' ~ asset.id ~ '/edit' if asset else '/assets/new' }}"><input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}"><h2>设备信息</h2><div class="form-grid">
+<label>资产编号 <em>*</em><input name="asset_no" value="{{ values.asset_no or '' }}" required maxlength="200"></label>
+<label>SN<input name="sn" value="{{ values.sn or '' }}" maxlength="200"></label>
+<label>类型 <em>*</em><input name="category" value="{{ values.category or '' }}" placeholder="如笔记本电脑" required maxlength="200"></label>
+<label>型号<input name="model" value="{{ values.model or '' }}" maxlength="200"></label>
+<label>城市 <em>*</em><select name="region" required><option value="">请选择城市</option>{% for city in cities %}<option value="{{ city }}" {% if values.region == city %}selected{% endif %}>{{ city }}</option>{% endfor %}</select></label>
+<label>状态 <em>*</em><select name="status">{% for item in statuses %}<option value="{{ item }}" {% if values.status == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+<label>领用人{% if asset %}<span class="hint">修改请使用资产操作弹窗</span>{% endif %}<input name="assignee" value="{{ values.assignee or '' }}" maxlength="200" {% if asset %}readonly{% endif %}></label>
+<label>领用时间<input type="date" name="issued_at" value="{{ values.issued_at or '' }}"></label>
+<label>采购时间<input type="date" name="purchase_date" value="{{ values.purchase_date or '' }}"></label>
+<label>采购价格（元）<input type="number" min="0" step="0.01" name="purchase_price" value="{{ values.purchase_price or '' }}"></label>
+<label>供应商<input name="supplier" value="{{ values.supplier or '' }}" maxlength="200"></label>
+</div><label>备注<textarea name="notes" rows="4" maxlength="4000" placeholder="维修情况等信息可记录在此">{{ values.notes or '' }}</textarea></label><div class="form-actions"><a class="button" href="{{ '/assets/' ~ asset.id if asset else '/' }}">取消</a><button class="button primary" type="submit">保存资产</button></div></form>
+{% endblock %}

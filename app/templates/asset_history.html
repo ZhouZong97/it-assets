@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ asset.asset_no }} · 历史记录{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="back" href="/assets/{{ asset.id }}">← 返回资产详情</a><h1>{{ asset.asset_no }} · 历史记录</h1><p class="muted">{{ asset.category }}{% if asset.model %} · {{ asset.model }}{% endif %} · 按操作时间从新到旧排列</p></div></div>
+<section class="card">{% include "_history_table.html" %}</section>
+{% endblock %}

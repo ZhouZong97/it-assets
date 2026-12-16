@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_actions.html" import button, modal %}
+{% block title %}{{ asset.asset_no }} · IT 资产管理{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="back" href="/">← 返回台账</a><h1>{{ asset.asset_no }}</h1><p class="muted">{{ asset.category }}{% if asset.model %} · {{ asset.model }}{% endif %}</p></div><div class="actions">{{ button(asset, 'detail') }}{% if asset.status == '领用' %}<button type="button" class="button action-trigger" data-action="转交" data-id="{{ asset.id }}" data-status="{{ asset.status }}" data-city="{{ asset.region }}" data-assignee="{{ asset.assignee }}" data-issued-at="{{ asset.issued_at or '' }}" data-notes="{{ asset.notes }}" data-location="detail">转交</button>{% endif %}<a class="button" href="/assets/{{ asset.id }}/history">历史记录</a><a class="button" href="/assets/{{ asset.id }}/edit">编辑资料</a></div></div>
+{% if msg %}<div class="alert success">{{ msg }}</div>{% endif %}{% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+<section class="card detail-card"><h2>资产信息</h2><dl class="info-grid"><div><dt>SN</dt><dd>{{ asset.sn or '—' }}</dd></div><div><dt>状态</dt><dd><span class="badge status-{{ asset.status }}">{{ asset.status }}</span></dd></div><div><dt>城市</dt><dd>{{ asset.region }}</dd></div><div><dt>当前使用人</dt><dd>{{ asset.assignee or '—' }}</dd></div><div><dt>领用时间</dt><dd>{{ asset.issued_at or '—' }}</dd></div><div><dt>采购时间</dt><dd>{{ asset.purchase_date or '—' }}</dd></div><div><dt>采购价格</dt><dd>{{ '¥ ' ~ asset.purchase_price if asset.purchase_price else '—' }}</dd></div><div><dt>供应商</dt><dd>{{ asset.supplier or '—' }}</dd></div><div><dt>更新时间</dt><dd>{{ asset.updated_at }}</dd></div><div class="span-two"><dt>备注</dt><dd class="preline">{{ asset.notes or '—' }}</dd></div></dl></section>
+<section class="card history-card" id="history"><h2>操作历史</h2>{% include "_history_table.html" %}</section>
+{{ modal(admin, cities, statuses) }}
+{% endblock %}

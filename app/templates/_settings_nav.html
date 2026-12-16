@@ -1,0 +1,6 @@
+{% macro settings_nav(active) %}
+<nav class="settings-subnav" aria-label="系统设置栏目">
+  <a href="/settings" class="settings-subnav-item {% if active == 'general' %}active{% endif %}" {% if active == 'general' %}aria-current="page"{% endif %}>常规设置</a>
+  <a href="/settings/import" class="settings-subnav-item {% if active == 'import' %}active{% endif %}" {% if active == 'import' %}aria-current="page"{% endif %}>CSV 导入</a>
+</nav>
+{% endmacro %}
